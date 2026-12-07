@@ -98,6 +98,8 @@ UX = [{'slug': 'disney-dark-mode',
   'summary': "A dark theme for Disney's parks app, built into the Vista design system.",
   'box_cover': 'images/disney/dark-mode-box-v2.webp',
   'images': ['images/disney/dark-mode-phones-v2.webp',
+             'images/disney/dark-mode-light-dark.webp',
+             'images/disney/dark-mode-outline-vs-none.webp',
              'images/disney/dark-mode-components.webp',
              'images/disney/dark-mode-collection.webp',
              'images/disney/dark-mode-backgrounds.webp',
@@ -115,7 +117,16 @@ UX = [{'slug': 'disney-dark-mode',
   '- Capped how light brand colors can go, so white text keeps its contrast\n'
   '- Tuned toasts, disabled states, map pins and menus for contrast\n'
   '- Flagged illustrations, like the home screen castle, that need redrawing for dark backgrounds')],
-  'notes': {'images/disney/dark-mode-alerts.webp': ['Alert components',
+  'notes': {'images/disney/dark-mode-light-dark.webp': ['The new design, in light and dark',
+                                               'Home and Explore in the new design direction, with Liquid Glass '
+                                               'navigation, a clearer visual hierarchy and bolder color. Dark mode '
+                                               'carries the same look, not a flipped copy of light.'],
+ 'images/disney/dark-mode-outline-vs-none.webp': ['Depth without shadows',
+                                                  'Shadows disappear on dark backgrounds, so we needed another way '
+                                                  'to make cards stand out. We tested the Trip Day View with outlines '
+                                                  '(left) and without (right) to see how lighter surfaces, borders and '
+                                                  'color could show hierarchy on their own.'],
+ 'images/disney/dark-mode-alerts.webp': ['Alert components',
                                         'Status colors become deep tinted fills, so success, warning, error '
                                         'and info stay distinct without glowing.'],
  'images/disney/dark-mode-backgrounds.webp': ['Finding the right background',
