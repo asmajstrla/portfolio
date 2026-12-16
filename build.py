@@ -57,7 +57,7 @@ ALL = {p["slug"]: p for s in SECTIONS for p in s[3]}
 # in private/<path>; only encrypted copies (<path>.bin) are published.
 import base64, hashlib, hmac, json, os
 
-PROTECT_SECTIONS = {"ux"}
+PROTECT_SECTIONS = set()  # whole sections to lock; single projects can set "locked": True in content.py
 LOCK_SALT = base64.b64decode("q1VfJ0h3c2l0ZS1sb2NrLXNhbHQ=")
 LOCK_ITER = 250000
 _KEY = None
@@ -128,7 +128,7 @@ def locked_cover(src, slug, kind="box"):
 
 
 def is_locked(p):
-    return p.get("section") in PROTECT_SECTIONS
+    return bool(p.get("locked")) or p.get("section") in PROTECT_SECTIONS
 
 
 BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -866,7 +866,7 @@ def build_project(p):
 </main>
 {lightbox}"""
         sparkle = p.get("client", "").startswith("The Walt Disney") or p.get("slug", "").startswith("disney")
-        if p["section"] in PROTECT_SECTIONS:
+        if is_locked(p):
             if p.get("encrypt_images"):
                 for src in p["images"]:
                     if seal_image(src):
