@@ -103,7 +103,7 @@ UX = [{'slug': 'vista-parks-visual-design',
              'images/vista/vs-nav-before.webp',
              'images/vista/vs-nav-after.webp',
              'images/vista/vs-lineup.webp',
-             'images/vista/vs-roles.webp',
+             'images/vista/vs-roles-cards.webp',
              'images/vista/vs-structure.webp',
              'images/vista/vs-emphasis.webp',
              'images/vista/vs-expression.webp',
@@ -128,7 +128,7 @@ UX = [{'slug': 'vista-parks-visual-design',
             'images/vista/vs-nav-after.webp': ['The same screens, refreshed',
                                                'Richer art, bolder type and clearer cards. Layouts stay the same, so '
                                                'guests still know their way around.'],
-            'images/vista/vs-roles.webp': ['Every color has a role',
+            'images/vista/vs-roles-cards.webp': ['Every color has a role',
                                            'Three roles decide where color goes. Structure brings clarity to every '
                                            'screen, emphasis flags what matters now, and expression saves bold color '
                                            'for featured moments. Vista stays simple and modern; the parks layer adds '
