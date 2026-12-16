@@ -255,6 +255,68 @@ UX = [{'slug': 'vista-parks-visual-design',
              'tabs_dark': 'images/disney/tabs-dark.webp',
              'status_light': 'images/disney/status-dark-text.webp',
              'status_dark': 'images/disney/status-light-text.webp'}},
+ {'slug': 'parks-map-pins',
+  'title': 'Parks Map Pins',
+  'type': 'Component redesign for light and dark',
+  'client': 'The Walt Disney Company',
+  'year': '2026',
+  'date': '2026',
+  'role': 'Senior Product Designer',
+  'result_label': 'Outcome',
+  'result': 'One pin system for light and dark',
+  'summary': "A redesign of the map pins in Disney's parks app. It started as a dark mode fix and became a "
+             'rethink of how every pin reads, stands out and responds to touch.',
+  'box_cover': 'images/mp/mp-box.webp',
+  'images': ['images/mp/mp-hero.webp',
+             'images/mp/mp-old.webp',
+             'images/mp/mp-labels.webp',
+             'images/mp/mp-pills-1.webp',
+             'images/mp/mp-pills-2.webp',
+             'images/mp/mp-new.webp'],
+  'videos': {},
+  'notes': {'images/mp/mp-hero.webp': ['One pin system, light and dark',
+                                        'The new pins on the Magic Kingdom map. The same components work on the '
+                                        'daytime map and the dark map, with no one-off fixes.'],
+            'images/mp/mp-old.webp': ['Where it started',
+                                       "Today's pins in light (left) and translated straight to dark (right), "
+                                       'unselected on top and selected below. In dark, the default pin nearly '
+                                       'disappears, and selected pins flip between dark and light from one state '
+                                       'to the next.'],
+            'images/mp/mp-labels.webp': ['Labels that read like a map',
+                                          "Today's labels use white text with a dark outline, the reverse of the "
+                                          'dark text on a light halo that people know from other maps. The new '
+                                          'labels flip it, and the pins get a lighter, outlined shape that sits '
+                                          'cleanly on busy map art.'],
+            'images/mp/mp-pills-1.webp': ['Pill study, round one',
+                                           'Pills carry wait times and alerts, so we tested how their hover and '
+                                           'pressed states should behave in dark: matching the pins, stepping '
+                                           'darker, or a softer mid-tone color ramp.'],
+            'images/mp/mp-pills-2.webp': ['Pill study, round two',
+                                           'Three more directions built on what worked: a subtle hover on the navy '
+                                           'default, a lighter default, and a dark outline default. The strongest '
+                                           'ideas moved into prototypes.'],
+            'images/mp/mp-new.webp': ['The final states',
+                                       'Default, hover and pressed for every pin type, in light and dark. Hover '
+                                       'is a gentle tint on every pin, and pressed is a clear, filled state, so no '
+                                       'pin jumps more than another.']},
+  'story': [('The problem',
+             "Dark mode exposed it. The pins couldn't simply be inverted for a dark map, and looking at them in "
+             'both themes revealed deeper issues.'),
+            ('What we found',
+             '- Labels were inverted: white text with a dark outline, the opposite of other maps\n'
+             '- Pins blended into busy map art\n'
+             '- Weak text hierarchy and color contrast\n'
+             '- Hover changed some pins drastically and others barely at all'),
+            ('The approach',
+             '- Audited every pin type and state in light and dark\n'
+             '- Studied pill hover and pressed states across six options\n'
+             '- Prototyped the strongest options on a real map\n'
+             '- Combined the best of each: hover from one, pressed from another, selected from a third'),
+            ('The result',
+             '- Dark labels on a light halo, like other maps\n'
+             '- Outlined pins that stand out on light and dark maps\n'
+             '- Subtle, consistent hover and a clear pressed state\n'
+             '- One component set with light and dark variants')]},
  {'slug': 'liquid-glass-duo',
  'title': 'iOS Liquid Glass Implementation',
  'type': 'Product strategy and navigation design',
