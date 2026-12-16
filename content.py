@@ -269,8 +269,7 @@ UX = [{'slug': 'vista-parks-visual-design',
   'box_cover': 'images/mp/mp-box.webp',
   'images': ['images/mp/mp-hero.webp',
              'images/mp/mp-old.webp',
-             'images/mp/mp-pills-1.webp',
-             'images/mp/mp-pills-2.webp',
+             'images/mp/mp-pills.webp',
              'images/mp/mp-new.webp'],
   'videos': {},
   'notes': {'images/mp/mp-hero.webp': ['One pin system, light and dark',
@@ -286,14 +285,12 @@ UX = [{'slug': 'vista-parks-visual-design',
                                           'dark text on a light halo that people know from other maps. The new '
                                           'labels flip it, and the pins get a lighter, outlined shape that sits '
                                           'cleanly on busy map art.'],
-            'images/mp/mp-pills-1.webp': ['Pill study, round one',
-                                           'Pills carry wait times and alerts, so we tested how their hover and '
-                                           'pressed states should behave in dark: matching the pins, stepping '
-                                           'darker, or a softer mid-tone color ramp.'],
-            'images/mp/mp-pills-2.webp': ['Pill study, round two',
-                                           'Three more directions built on what worked: a subtle hover on the navy '
-                                           'default, a lighter default, and a dark outline default. The strongest '
-                                           'ideas moved into prototypes.'],
+            'images/mp/mp-pills.webp': ['Pill hover and pressed study',
+                                         'Pills carry wait times and alerts, so we tested six ways their hover and '
+                                         'pressed states could behave in dark, against the current pill on the left. '
+                                         'Round one tried matching the pins, stepping darker and a softer color ramp. '
+                                         'Round two refined what worked, and the strongest ideas moved into '
+                                         'prototypes.'],
             'images/mp/mp-new.webp': ['The final states',
                                        'Default, hover and pressed for every pin type, in light and dark. Hover '
                                        'is a gentle tint on every pin, and pressed is a clear, filled state, so no '
