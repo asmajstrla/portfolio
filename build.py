@@ -49,6 +49,127 @@ for key, label, page_name, projects, _ in SECTIONS:
 ALL = {p["slug"]: p for s in SECTIONS for p in s[3]}
 
 
+# ---------------------------------------------------------------- password protection
+# Product design case studies are encrypted at build time (AES-GCM, key from PBKDF2-SHA256), so
+# the published HTML holds no readable case-study content. The password is never stored in the
+# repo: it comes from the PORTFOLIO_PASSWORD environment variable or private/password.txt
+# (the private/ folder is git-ignored). Projects with "encrypt_images" keep their source images
+# in private/<path>; only encrypted copies (<path>.bin) are published.
+import base64, hashlib, hmac, json, os
+
+PROTECT_SECTIONS = {"ux"}
+LOCK_SALT = base64.b64decode("q1VfJ0h3c2l0ZS1sb2NrLXNhbHQ=")
+LOCK_ITER = 250000
+_KEY = None
+
+
+def lock_key():
+    global _KEY
+    if _KEY is None:
+        pw = os.environ.get("PORTFOLIO_PASSWORD")
+        f = ROOT / "private" / "password.txt"
+        if not pw and f.exists():
+            pw = f.read_text().strip()
+        if not pw:
+            raise SystemExit("Protected pages need the password: set PORTFOLIO_PASSWORD or add private/password.txt")
+        _KEY = hashlib.pbkdf2_hmac("sha256", pw.encode(), LOCK_SALT, LOCK_ITER, 32)
+    return _KEY
+
+
+def seal(data: bytes) -> bytes:
+    """iv + ciphertext; the iv is derived from the content so rebuilding doesn't churn files."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    iv = hmac.new(lock_key(), data, hashlib.sha256).digest()[:12]
+    return iv + AESGCM(lock_key()).encrypt(iv, data, None)
+
+
+def private_src(src):
+    """Where a project's image really lives: in the site, or (for encrypted images) in private/."""
+    return ROOT / src if (ROOT / src).exists() else ROOT / "private" / src
+
+
+def seal_image(src):
+    plain = ROOT / "private" / src
+    out = ROOT / (src + ".bin")
+    if plain.exists():
+        data = seal(plain.read_bytes())
+        if not out.exists() or out.read_bytes() != data:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(data)
+    return out.exists()
+
+
+BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+
+GATE_JS = """<script>
+(() => {
+  const data = document.getElementById('locked'); if (!data) return;
+  const box = document.querySelector('.gate'), form = box.querySelector('form'), input = form.querySelector('input'),
+        err = form.querySelector('.gate-err'), btn = form.querySelector('button');
+  const d = JSON.parse(data.textContent);
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const key = async pw => crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: b64(d.salt), iterations: d.it, hash: 'SHA-256' },
+    await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']),
+    { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const open = (k, bytes) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, k, bytes.slice(12));
+  async function unlock(pw, quiet) {
+    let k, html;
+    try { k = await key(pw); html = new TextDecoder().decode(await open(k, b64(d.ct))); }
+    catch (e) { if (!quiet) { err.hidden = false; input.select(); } return false; }
+    try { localStorage.setItem('pd-pass', pw); } catch (e) {}
+    const main = document.querySelector('main.locked');
+    main.insertAdjacentHTML('afterend', html); main.remove();
+    await Promise.all([...document.querySelectorAll('[data-enc]')].map(async el => {
+      try {
+        const buf = new Uint8Array(await (await fetch(el.dataset.enc)).arrayBuffer());
+        el.src = URL.createObjectURL(new Blob([await open(k, buf)], { type: 'image/webp' }));
+        el.removeAttribute('data-enc');
+      } catch (e) {}
+    }));
+    const s = document.createElement('script');
+    s.textContent = document.getElementById('site-js').textContent;
+    document.body.appendChild(s);
+    return true;
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true; btn.disabled = true;
+    await unlock(input.value, false); btn.disabled = false;
+  });
+  let saved = null; try { saved = localStorage.getItem('pd-pass'); } catch (e) {}
+  if (saved) { document.documentElement.classList.add('unlocking'); unlock(saved, true).then(ok => document.documentElement.classList.remove('unlocking')); }
+})();
+</script>"""
+
+
+def locked_body(p, header_html, inner_html):
+    """The page a visitor sees before entering the password, with the real page sealed inside it."""
+    blob = seal(inner_html.encode("utf-8"))
+    payload = json.dumps({"salt": base64.b64encode(LOCK_SALT).decode(), "it": LOCK_ITER,
+                          "ct": base64.b64encode(blob).decode()})
+    lock = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" '
+            'stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round"/></svg>')
+    return f"""{header_html}
+<main class="locked">
+  <section class="gate">
+    <div class="gate-card">
+      <span class="gate-icon">{lock}</span>
+      <p class="eyebrow">{escape(p.get("type") or "Product design")}</p>
+      <h1>{escape(p["title"])}</h1>
+      <p class="gate-text">This case study is password protected. Enter the password to view it.</p>
+      <form autocomplete="on">
+        <label class="sr-only" for="pw">Password</label>
+        <div class="gate-field"><input id="pw" name="password" type="password" placeholder="Password" autocomplete="current-password" required><button type="submit">Unlock</button></div>
+        <p class="gate-err" hidden>That password didn't work. Try again.</p>
+      </form>
+      <p class="gate-help">Need access? <a href="{"../about.html"}">Get in touch</a>.</p>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="locked">{payload}</script>"""
+
+
 # ---------------------------------------------------------------- pieces
 
 def media(src, alt, videos=None, prefix=""):
@@ -407,9 +528,15 @@ GLASS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
 </svg>"""
 
 
-def page(title, body, prefix="", view=None, sparkle=False):
+def page(title, body, prefix="", view=None, sparkle=False, locked=False):
     attr = (f' data-view="{view}"' if view else "") + (" data-sparkle" if sparkle else "")
-    return f"{head(title, prefix)}\n<body{attr}>\n{GLASS}\n{body}\n{footer()}\n{SCRIPT}\n</body>\n</html>\n"
+    script = SCRIPT
+    top = head(title, prefix)
+    if locked:
+        # the site's script runs once the page is unlocked, after the real content is in place
+        script = SCRIPT.replace("<script>", '<script type="text/plain" id="site-js">', 1) + "\n" + GATE_JS
+        top = top.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
+    return f"{top}\n<body{attr}>\n{GLASS}\n{body}\n{footer()}\n{script}\n</body>\n</html>\n"
 
 
 GRID_MAX = 10  # 4 across the bottom, 4 above, 2 on top; the List view shows everything
@@ -658,7 +785,7 @@ def build_project(p):
             # very tall images (full-page captures) keep their full height; the rest fit the screen
             try:
                 from PIL import Image
-                im = Image.open(ROOT / src)
+                im = Image.open(private_src(src))
                 w, h = im.size
                 long = h / w > 2.2
                 # transparent artwork (screens cut out on their own) sits straight on the page, no card behind it
@@ -695,13 +822,19 @@ def build_project(p):
     <div class="cs-media">{shot(src, alt, vids)}</div>
     <div class="cs-text"><h2>{escape(title)}</h2><div class="body">{body_html(txt)}</div></div>
   </section>"""
-        body = f"""{project_header(p, pre)}
-<main class="cs">
+        inner = f"""<main class="cs">
   {rows}
   {pager}
 </main>
 {lightbox}"""
-        return page(p["title"], body, prefix=pre, sparkle=p.get("client", "").startswith("The Walt Disney") or p.get("slug", "").startswith("disney"))
+        sparkle = p.get("client", "").startswith("The Walt Disney") or p.get("slug", "").startswith("disney")
+        if p["section"] in PROTECT_SECTIONS:
+            if p.get("encrypt_images"):
+                for src in p["images"]:
+                    if seal_image(src):
+                        inner = inner.replace(f'src="{pre}{src}"', f'src="{BLANK}" data-enc="{pre}{src}.bin"')
+            return page(p["title"], locked_body(p, project_header(p, pre), inner), prefix=pre, sparkle=sparkle, locked=True)
+        return page(p["title"], f"{project_header(p, pre)}\n{inner}", prefix=pre, sparkle=sparkle)
 
     body = f"""{project_header(p, pre)}
 <main>

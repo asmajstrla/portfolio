@@ -86,7 +86,108 @@ CASE_STUDY_PROMPTS = {
     "Outcome": "Results with numbers where you have them, and what you'd do next.",
 }
 
-UX = [{'slug': 'disney-dark-mode',
+UX = [{'slug': 'vista-parks-visual-design',
+  'title': 'A brighter, clearer parks app',
+  'type': 'Visual design and color strategy',
+  'client': 'The Walt Disney Company',
+  'year': '2026',
+  'date': '2026',
+  'role': 'Senior Product Designer',
+  'result_label': 'Framework',
+  'result': 'Every color has a role',
+  'summary': "A color and visual hierarchy refresh for Disney's parks app, and a dark mode that adapts to "
+             'the park around each guest.',
+  'box_cover': 'images/vista/vista-box.webp',
+  'encrypt_images': True,
+  'images': ['images/vista/vs-lineup.webp',
+             'images/vista/vs-nav-before.webp',
+             'images/vista/vs-nav-after.webp',
+             'images/vista/vs-roles.webp',
+             'images/vista/vs-structure.webp',
+             'images/vista/vs-emphasis.webp',
+             'images/vista/vs-expression.webp',
+             'images/vista/vs-hierarchy.webp',
+             'images/vista/vs-trips-after.webp',
+             'images/vista/vs-haunted.webp',
+             'images/vista/vs-appearance.webp',
+             'images/vista/vs-after-dark.webp',
+             'images/vista/vs-dark-lineup.webp',
+             'images/vista/vs-wayfinding.webp'],
+  'videos': {},
+  'notes': {'images/vista/vs-lineup.webp': ['The refreshed app',
+                                            'Trip home, My Trips, Day View, Explore and More in the new visual '
+                                            'direction: a deeper canvas, firmer cards, bolder color and Liquid Glass '
+                                            'navigation.'],
+            'images/vista/vs-nav-before.webp': ['Where we started',
+                                                'The app today. Clean, but flat: pale surfaces, soft card edges and '
+                                                'color that rarely signals what matters.'],
+            'images/vista/vs-nav-after.webp': ['The same screens, refreshed',
+                                               'Richer art, bolder type and clearer cards. Layouts stay the same, so '
+                                               'guests still know their way around.'],
+            'images/vista/vs-roles.webp': ['Every color has a role',
+                                           'Three roles decide where color goes. Structure brings clarity to every '
+                                           'screen, emphasis flags what matters now, and expression saves bold color '
+                                           'for featured moments. Vista stays simple and modern; the parks layer adds '
+                                           'whimsy and vibrance.'],
+            'images/vista/vs-structure.webp': ['Structure: clarity on every screen',
+                                               'A deeper base canvas, 1px tinted card borders and stronger elevation '
+                                               'help cards stand apart, even in bright sun.'],
+            'images/vista/vs-emphasis.webp': ['Emphasis: what matters now',
+                                              'One deep, high-contrast indigo surface marks timely moments: tasks '
+                                              'still waiting before a trip, and the next thing to do in the park, like '
+                                              'a Lightning Lane or a mobile order ready for pickup.'],
+            'images/vista/vs-expression.webp': ['Expression: vibrant and brand-forward',
+                                                'Bold gradients are saved for things with a real tie to the park, '
+                                                'like featured content, tickets and parking vouchers, along with more '
+                                                'vivid illustration.'],
+            'images/vista/vs-hierarchy.webp': ['Scale and hierarchy',
+                                               'Trip Overview, before and after. Bolder date tabs make the calendar '
+                                               'easy to scan, the checklist shows progress, tiles lead with the value, '
+                                               'and park hours get larger art and text.'],
+            'images/vista/vs-trips-after.webp': ['Trips, refreshed',
+                                                 'My Trips, the trip checklist, park admission and parking vouchers '
+                                                 'in the new style.'],
+            'images/vista/vs-haunted.webp': ['Dark at noon',
+                                             'Our guest scenario. A guest checks lunch plans outside Haunted Mansion '
+                                             'in daylight, then steps inside. A park beacon could tell the app '
+                                             'they\'re indoors, so My Plans opens in deep navy instead of a bright '
+                                             'flash.'],
+            'images/vista/vs-appearance.webp': ['Follow the device, opt in at the park',
+                                                'The app matches the device by default, with always light and always '
+                                                'dark as options. Guests can turn on Adapt to Park Lighting in '
+                                                'settings, or say yes when prompted at sunset or at a dimly lit '
+                                                'attraction.'],
+            'images/vista/vs-after-dark.webp': ['A parks palette after dark',
+                                                'Deep navy behind lighter blue cards keeps trip details easy to scan, '
+                                                'and the selected tab stays easy to find. The daytime castle gives way '
+                                                'to lit spires, so it feels like the same trip in either theme.'],
+            'images/vista/vs-dark-lineup.webp': ['The whole app at night',
+                                                 'Home, the map, Day View, Explore and More in dark mode. On the map, '
+                                                 'guests can find their way by the same lit landmarks they see around '
+                                                 'them.'],
+            'images/vista/vs-wayfinding.webp': ['Finding the way home',
+                                                'A concept for after the fireworks: the map lights up familiar '
+                                                'landmarks and a walking route to the park exit, linking what\'s on '
+                                                'screen to the world around the guest.']},
+  'story': [('The challenge',
+             'Screens felt flat and were hard to scan in bright sun, and color carried little meaning. The app '
+             'also needed a dark mode that fits a day at the parks.'),
+            ('Goals',
+             '- Easy to read and scan at a glance, in any light\n'
+             '- Unmistakably Disney: whimsical, playful, vibrant and immersive'),
+            ('What changed',
+             '- Structure: deeper background, firmer card edges, stronger elevation\n'
+             '- Emphasis: one deep indigo surface for timely moments\n'
+             '- Expression: bold gradients for featured content, tickets and vouchers\n'
+             '- Hierarchy: clearer grouping, deliberate scale and themed type'),
+            ('Adaptive dark mode',
+             '- Follow the device by default, with always light or always dark\n'
+             '- Let guests opt in to Adapt to Park Lighting, at sunset or in dim queues\n'
+             '- Pilot park beacons in one queue to test the switch\n'
+             '- Explore ambient light sensing with Apple'),
+            ('Team',
+             'Designed as Senior Product Designer, alongside Matt Wells, Lead Product Designer.')]},
+ {'slug': 'disney-dark-mode',
   'title': 'Disney Parks – Dark Mode',
   'type': 'Product design and design systems',
   'client': 'The Walt Disney Company',
