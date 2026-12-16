@@ -97,7 +97,7 @@ UX = [{'slug': 'vista-parks-visual-design',
   'result': 'Every color has a role',
   'summary': "A color and visual hierarchy refresh for Disney's parks app, and a dark mode that adapts to "
              'the park around each guest.',
-  'box_cover': 'images/vista/vista-box.webp',
+  'box_cover': 'images/vista/vista-box-src.webp',
   'encrypt_images': True,
   'images': ['images/vista/vs-home-before-after.webp',
              'images/vista/vs-nav-before.webp',

@@ -99,6 +99,38 @@ def seal_image(src):
     return out.exists()
 
 
+def locked_cover(src, slug, kind="box"):
+    """A blurred copy of a locked project's cover with a lock on top, so tiles don't show the work."""
+    from PIL import Image, ImageDraw, ImageFilter
+    out = Path("images/locked") / f"{slug}-{kind}.webp"
+    plain = private_src(src)
+    if (ROOT / out).exists() and (ROOT / out).stat().st_mtime >= plain.stat().st_mtime:
+        return str(out)
+    im = Image.open(plain).convert("RGB")
+    w, h = im.size
+    im = im.filter(ImageFilter.GaussianBlur(max(w, h) / 45))
+    im = Image.alpha_composite(im.convert("RGBA"), Image.new("RGBA", (w, h), (10, 14, 38, 70)))
+    lk = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lk)
+    sc = w / 780 * (1.0 if h > w * 1.3 else .8 if kind == "home" else .45)
+    cx, cy = w // 2, int(h * (0.42 if h > w * 1.3 else 0.5))
+    wd, col = max(2, int(12 * sc)), (255, 255, 255, 230)
+    d.arc((cx - 46 * sc, cy - 128 * sc, cx + 46 * sc, cy - 36 * sc), 180, 360, fill=col, width=wd)
+    for x in (cx - 46 * sc + wd / 2, cx + 46 * sc - wd / 2):
+        d.line((x, cy - 82 * sc, x, cy - 28 * sc), fill=col, width=wd)
+    d.rounded_rectangle((cx - 74 * sc, cy - 30 * sc, cx + 74 * sc, cy + 92 * sc), radius=26 * sc,
+                        fill=(255, 255, 255, 55), outline=col, width=max(2, int(6 * sc)))
+    d.ellipse((cx - 11 * sc, cy + 12 * sc, cx + 11 * sc, cy + 34 * sc), fill=col)
+    d.rounded_rectangle((cx - 5 * sc, cy + 26 * sc, cx + 5 * sc, cy + 60 * sc), radius=4 * sc, fill=col)
+    (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
+    Image.alpha_composite(im, lk).convert("RGB").save(ROOT / out, "WEBP", quality=82)
+    return str(out)
+
+
+def is_locked(p):
+    return p.get("section") in PROTECT_SECTIONS
+
+
 BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 
 GATE_JS = """<script>
@@ -585,7 +617,10 @@ def build_home():
              ("environmental-design", "branding"), ("other-works", "hail-mary"), ("ucf", "ucf"),
              ("hawkers", "hawkers-fox-mask"), ("hawkers", "year-of-the-pig")]
     files = {"brunch": "hawkers-brunch-v2", "apparel": "hawkers-apparel", "branding": "hawkers-branding"}
-    featured = [dict(ALL[slug], images=[f"images/home/{files.get(img, img)}.webp"]) for slug, img in picks if slug in ALL]
+    def home_img(slug, img):
+        src = f"images/home/{files.get(img, img)}.webp"
+        return locked_cover(src, slug, "home") if is_locked(ALL[slug]) else src
+    featured = [dict(ALL[slug], images=[home_img(slug, img)]) for slug, img in picks if slug in ALL]
     first, last = C.NAME.split(" ", 1)
     body = f"""{header("index.html")}
 <main>
@@ -661,8 +696,11 @@ def build_brand(key, label, pg, projects, intro):
 
 
 def build_ux(key, label, pg, projects, intro):
+    def cover(p):
+        src = p.get("box_cover") or (p["images"][0] if p["images"] else "")
+        return locked_cover(p.get("lock_cover") or src, p["slug"]) if src and is_locked(p) else src
     items = [(p["title"], " · ".join(x for x in [p.get("client"), p.get("year")] if x) or p["type"],
-              f'work/{p["slug"]}.html', p.get("box_cover") or (p["images"][0] if p["images"] else "")) for p in projects]
+              f'work/{p["slug"]}.html', cover(p)) for p in projects]
     return build_rail_page(label, pg, intro, items)
 
 
