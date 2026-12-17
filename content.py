@@ -269,7 +269,7 @@ UX = [{'slug': 'vista-parks-visual-design',
   'box_cover': 'images/mp/mp-box-v2.webp',
   'images': ['images/mp/mp-hero.webp',
              'images/mp/mp-old.webp',
-             'images/mp/mp-compare.webp',
+             'images/mp/mp-compare-v2.webp',
              'images/mp/mp-pills.webp',
              'images/mp/mp-new.webp'],
   'videos': {},
@@ -286,8 +286,8 @@ UX = [{'slug': 'vista-parks-visual-design',
                                           'dark text on a light halo that people know from other maps. The new '
                                           'labels flip it, and the pins get a lighter, outlined shape that sits '
                                           'cleanly on busy map art.'],
-            'images/mp/mp-compare.webp': ['Before and after',
-                                           'The time pin and the three pills, old and new. Higher contrast and '
+            'images/mp/mp-compare-v2.webp': ['Before and after',
+                                           'The time pin and the warning pill, old and new. Higher contrast and '
                                            'outlined shapes make each pin easier to read and to tell apart, and '
                                            'every state changes by a consistent, gentler step. Beyond '
                                            'accessibility, the refresh brings the pins closer to the Disney Japan '
