@@ -333,6 +333,7 @@ UX = [{'slug': 'vista-parks-visual-design',
             'possible.',
  'box_cover': 'images/lg/lg-box-v2.webp',
  'images': ['images/lg/lg-before-after.webp',
+             'images/lg/lg-tabs-home.webp',
             'images/lg/lg-scores.webp',
             'images/lg/lg-directions.webp',
             'images/lg/lg-who-controls.webp',
@@ -340,9 +341,17 @@ UX = [{'slug': 'vista-parks-visual-design',
             'images/lg/lg-guest-settings.webp',
             'images/lg/lg-options.webp',
             'images/lg/lg-duo-native.webp',
-            'images/lg/lg-duo-split.webp'],
+            'images/lg/lg-duo-split.webp',
+             'images/lg/lg-phase-next.webp'],
  'videos': {},
- 'notes': {'images/lg/lg-before-after.webp': ['Before and after',
+ 'notes': {'images/lg/lg-tabs-home.webp': ['Current, Liquid Glass and Duo',
+                                            'Every tab was redesigned three ways: as it is today, with native '
+                                            'Liquid Glass and on the foldable Duo. On Home, the content stays the '
+                                            'same and only the navigation changes.'],
+            'images/lg/lg-phase-next.webp': ['Phase one, then what comes next',
+                                             'Phase one changes only the tab bar. The header controls, date tabs, '
+                                             'search bar and drawers move to Liquid Glass in later releases.'],
+            'images/lg/lg-before-after.webp': ['Before and after',
                                          "The Trip screen today, and with Liquid Glass. Same tabs, same icons, same layout. The tab bar and header buttons become glass."],
            'images/lg/lg-scores.webp': ['Three directions, scored',
                                        'Native with minimal change scored highest. A custom glass look '
@@ -367,10 +376,13 @@ UX = [{'slug': 'vista-parks-visual-design',
            'images/lg/lg-duo-split.webp': ['A future phase for the Duo',
                                           'On the open Duo, a split view could show a list beside its details, and the map beside a side panel. Parked until the Duo is a priority.']},
  'story': [('The problem',
-            'Apps built with the new iOS SDK get Liquid Glass automatically, and Apple is expected to '
-            'require it in 2027. The team needed a plan that works with our mix of native and Flutter '
-            'screens.'),
-           ('My approach',
+             'Apps built with the new iOS SDK get Liquid Glass automatically, and Apple will require it starting '
+             'April 2027. Our bottom navigation was already native, but the top navigation mixed native and '
+             'Flutter screens.'),
+            ('The goal',
+             'Adopt native Liquid Glass navigation in the Walt Disney World and Disneyland apps, so they look '
+             "current, stay accessible, work on the Duo and are ready for Apple's deadline."),
+            ('My approach',
             '- Learned from a Disney team that had already shipped Liquid Glass\n'
             '- Mapped what we control, what Apple controls and what guests can change\n'
             '- Cataloged every Liquid Glass option and rated it for our app\n'
@@ -389,7 +401,15 @@ UX = [{'slug': 'vista-parks-visual-design',
             '- Our tab bar is already native, so the lift is low\n'
             '- Follows every accessibility setting and dark mode\n'
             '- Keeps icons readable over busy images\n'
-            '- Updates with each iOS release for free')]},
+            '- Updates with each iOS release for free\n'
+             '- Custom navigation is costly to maintain and riskier for accessibility'),
+            ('Next steps',
+             '- Add the Liquid Glass navigation to the UI kit\n'
+             '- Audit which screens still use Flutter headers\n'
+             '- Bring header controls, search and drawers to Liquid Glass\n'
+             '- Extend the work to the Disney Cruise Line and Aulani apps'),
+            ('Team',
+             'Designed with Matt Wells, Miah Boncha and Sarah Goldberg.')]},
  {'slug': 'asbestos-com',
   'title': 'Asbestos.com homepage',
   'type': 'UX and web design',
